@@ -68,7 +68,7 @@ let speed = 2;
 let movie_res_div = '';
 
 
-for(let j=0 ;j <=1; j++){
+
     for(let i=0; i<movies.length; i++){
         movie_res_div += `
         <div class = 'poster'>
@@ -83,13 +83,14 @@ for(let j=0 ;j <=1; j++){
         </div>`;
     }
      movie_res_div += ' '
-}
+
 box_office_movie.innerHTML = movie_res_div;
 let movie_div_doc = document.querySelectorAll('.box_office_movie div.poster');
 let movie_modal_doc = document.querySelectorAll('section.section1 .box_office .box_office_movie div.poster > div');
 
 
 // 최초 1번 실행
+
 for(let i =0; i < navs.length; i++){
     navs[i].addEventListener('mouseover', () =>{
         nav_info.innerHTML = i == 0 ? `<a>전체 영화</a>`: i== 1 ? `<a>빠른예매</a> <a>상영시간표</a> <a> 더 부티크 프라이빗 예매 </a>` : i==2 ? `<a>전체극장</a> <a>특별관</a>`: '' 
@@ -101,8 +102,13 @@ for(let i =0; i < navs.length; i++){
     
 }
 
+ movie_info.innerHTML = `<div style = 'background: linear-gradient(to left, rgba(${(0*40)%255}, ${(0*70)%255}, ${(0*100)%255}, 0.4),
+         rgba(0, 0, 0, 0.3));'><h1>${movies[0].name}</h1><br><p>${movies[0].info}</p> 
+         <h3>관람평:<span>${movies[0].rank}</span></h3> </div>
+         <video src="movie_video/promotion_video_${0}.mp4" autoplay loop></video>`;
+
 box_office_movie.addEventListener('mouseover', ()=>{
-     speed = 1;
+     speed = 0.7;
      
     })
 box_office_movie.addEventListener('mouseout', ()=>{
